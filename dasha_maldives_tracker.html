@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Мальдивы — Трекер накоплений</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0A1628;
+    --ocean-mid: #0D2140;
+    --ocean-teal: #0E4D5C;
+    --ocean-aqua: #1A7A8A;
+    --sand: #E8D5B0;
+    --sand-light: #F5EDD8;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --coral: #E87A5A;
+    --white: #FDFAF5;
+    --text-dim: rgba(232,213,176,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ocean-deep);
+    color: var(--sand);
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+  }
+
+  /* OCEAN BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(14,77,92,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(26,122,138,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 80% 90%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* STARS */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 10% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 5%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 12%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 7%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 20%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 33% 30%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 28%, rgba(201,168,76,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 40px 0 24px;
+  }
+
+  .palm-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 8px;
+    animation: sway 4s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .header-subtitle {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .header-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .header-name {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* WAVE DIVIDER */
+  .wave {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ocean-aqua), var(--gold), var(--ocean-aqua), transparent);
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+
+  /* MAIN PROGRESS CARD */
+  .progress-card {
+    background: linear-gradient(135deg, rgba(13,33,64,0.9), rgba(14,77,92,0.5));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .goal-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--white);
+    text-align: center;
+    line-height: 1;
+  }
+
+  .goal-label {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+    margin-bottom: 24px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    position: relative;
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ocean-aqua), var(--gold));
+    border-radius: 8px;
+    transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 16px;
+    height: 16px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(232,201,106,0.6);
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  .progress-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gold-light);
+    text-align: center;
+  }
+
+  .progress-remaining {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: rgba(13,33,64,0.7);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+
+  .stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ADD INCOME */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--sand);
+    margin-bottom: 14px;
+    padding-left: 4px;
+  }
+
+  .section-title span {
+    color: var(--gold);
+  }
+
+  .add-card {
+    background: linear-gradient(135deg, rgba(13,33,64,0.9), rgba(14,77,92,0.4));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .source-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(255,255,255,0.04);
+    color: var(--sand);
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tag.active {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .tag:active { transform: scale(0.95); }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .amount-input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--white);
+    outline: none;
+    width: 100%;
+  }
+
+  .amount-input::placeholder { color: var(--text-dim); font-size: 18px; }
+  .amount-input:focus { border-color: var(--gold); }
+
+  .add-btn {
+    background: linear-gradient(135deg, var(--ocean-aqua), var(--ocean-teal));
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    color: var(--white);
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .add-btn:active { transform: scale(0.95); opacity: 0.9; }
+
+  /* NATALITY TIPS */
+  .astro-card {
+    background: linear-gradient(135deg, rgba(14,77,92,0.3), rgba(13,33,64,0.8));
+    border: 1px solid rgba(26,122,138,0.3);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .astro-card::before {
+    content: '♃';
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-size: 32px;
+    color: rgba(201,168,76,0.15);
+    font-family: serif;
+  }
+
+  .astro-tip {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(232,213,176,0.8);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+  }
+
+  .astro-tip strong {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* MONTHLY PLAN */
+  .months-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .month-card {
+    background: rgba(13,33,64,0.7);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .month-card.done {
+    border-color: rgba(26,122,138,0.5);
+    background: rgba(14,77,92,0.3);
+  }
+
+  .month-card.done::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    color: var(--ocean-aqua);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .month-card.current {
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 0 16px rgba(201,168,76,0.08);
+  }
+
+  .month-name {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .month-target {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+  }
+
+  .month-saved {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .month-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .month-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ocean-aqua), var(--gold));
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  /* HISTORY */
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,33,64,0.6);
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+
+  .history-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .history-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(26,122,138,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .history-source {
+    font-size: 12px;
+    color: var(--sand);
+    font-weight: 500;
+  }
+
+  .history-date {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .history-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+
+  .history-delete {
+    background: none;
+    border: none;
+    color: rgba(232,120,90,0.4);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    margin-left: 8px;
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .history-delete:hover { color: var(--coral); }
+
+  /* SATURN TIP */
+  .saturn-card {
+    background: linear-gradient(135deg, rgba(30,15,40,0.8), rgba(13,33,64,0.9));
+    border: 1px solid rgba(232,120,90,0.2);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+
+  .saturn-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  .saturn-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(232,213,176,0.7);
+    font-style: italic;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, var(--ocean-teal), var(--ocean-aqua));
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* MILESTONE */
+  .milestone-banner {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(14,77,92,0.4));
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .milestone-banner.show { display: block; }
+
+  .milestone-emoji { font-size: 32px; margin-bottom: 8px; }
+
+  .milestone-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+
+  /* RESET */
+  .reset-btn {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 1px solid rgba(232,120,90,0.2);
+    border-radius: 12px;
+    padding: 12px;
+    color: rgba(232,120,90,0.4);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Raleway', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    margin-top: 8px;
+  }
+
+  .reset-btn:hover { border-color: var(--coral); color: var(--coral); }
+
+  .footer-note {
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    padding: 20px 0 0;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="palm-icon">🌴</span>
+    <div class="header-subtitle">Натальная стратегия накоплений</div>
+    <div class="header-title">Мальдивы<br><em>за 6 месяцев</em></div>
+    <div class="header-name">Дарья · Финансовый трекер</div>
+  </div>
+
+  <div class="wave"></div>
+
+  <!-- MAIN PROGRESS -->
+  <div class="progress-card">
+    <div class="goal-amount" id="savedDisplay">0 ₽</div>
+    <div class="goal-label">накоплено из 500 000 ₽</div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-labels">
+      <span>0 ₽</span>
+      <span>500 000 ₽</span>
+    </div>
+
+    <div class="progress-pct" id="progressPct">0%</div>
+    <div class="progress-remaining" id="progressRemaining">осталось 500 000 ₽</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-value" id="statMonthly">83 334</span>
+      <span class="stat-label">₽ в месяц</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="statDaysLeft">182</span>
+      <span class="stat-label">дней осталось</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="statEntries">0</span>
+      <span class="stat-label">пополнений</span>
+    </div>
+  </div>
+
+  <!-- MILESTONE -->
+  <div class="milestone-banner" id="milestoneBanner">
+    <div class="milestone-emoji" id="milestoneEmoji">🎉</div>
+    <div class="milestone-text" id="milestoneText"></div>
+  </div>
+
+  <!-- ASTRO TIP -->
+  <div class="astro-card">
+    <div class="astro-tip" id="astroTip">
+      <strong>Юпитер во 2 доме в Водолее</strong> — планета удачи стоит прямо в твоём доме денег. Это не случайность. Твой доход может расти быстро — через групповые форматы и нестандартные продукты. Каждое пополнение подтверждает: система работает.
+    </div>
+  </div>
+
+  <!-- ADD INCOME -->
+  <div class="section-title">Добавить пополнение <span>+</span></div>
+  <div class="add-card">
+    <div class="source-tags" id="sourceTags">
+      <div class="tag active" data-tag="💼 Клиенты">💼 Клиенты</div>
+      <div class="tag" data-tag="🤝 Партнёрства">🤝 Партнёрства</div>
+      <div class="tag" data-tag="✨ Запуск">✨ Запуск</div>
+      <div class="tag" data-tag="🎁 Бонус">🎁 Бонус</div>
+      <div class="tag" data-tag="🌊 Другое">🌊 Другое</div>
+    </div>
+    <div class="input-row">
+      <input 
+        type="number" 
+        class="amount-input" 
+        id="amountInput"
+        placeholder="сумма в ₽"
+        inputmode="numeric"
+      >
+      <button class="add-btn" id="addBtn" onclick="addEntry()">🌊</button>
+    </div>
+  </div>
+
+  <!-- MONTHLY PLAN -->
+  <div class="section-title">По месяцам <span>📅</span></div>
+  <div class="months-grid" id="monthsGrid"></div>
+
+  <!-- SATURN WARNING -->
+  <div class="saturn-card">
+    <div class="saturn-title">⚠ Сатурн в 12 доме — помни</div>
+    <div class="saturn-text">
+      Правило первого перевода: при любом поступлении денег — сначала 20% уходит на этот счёт. Не «что останется». ПЕРВЫМ делом. Сатурн не любит импульсов, он любит систему.
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="section-title">История <span>🌙</span></div>
+  <div class="history-list" id="historyList">
+    <div class="empty-state">Первое пополнение запустит волну Юпитера ✦</div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">обнулить трекер</button>
+
+  <div class="footer-note">
+    Венера в 7 доме · Солнце в Льве · Юпитер в Водолее<br>
+    составлено Татьяной Абдулаевой · @TanyaMatrix
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const GOAL = 500000;
+  const MONTHS = ['Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  const MONTH_TARGET = Math.ceil(GOAL / 6);
+
+  const ASTRO_TIPS = [
+    '<strong>Юпитер во 2 доме в Водолее</strong> — планета удачи стоит прямо в твоём доме денег. Это не случайность. Твой доход может расти быстро — через групповые форматы и нестандартные продукты. Каждое пополнение подтверждает: система работает.',
+    '<strong>Венера в 7 доме</strong> — партнёрства приносят деньги. Коллаборация этого месяца может дать неожиданный приток. Ищи синергию.',
+    '<strong>Сатурн во 2 доме в Козероге</strong> — структура работает. Каждый перевод укрепляет твой финансовый фундамент. Дисциплина сейчас = свобода потом.',
+    '<strong>Солнце в Льве, 8 дом</strong> — ты зарабатываешь через трансформацию. Чем глубже твоя работа с клиентами, тем выше приток. Вкладывайся в качество.',
+    '<strong>Луна в Водолее</strong> — не путай ощущение и факт. Смотри на цифры в трекере, а не на внутреннее «кажется мало». Цифры честнее чувств.',
+  ];
+
+  let state = {
+    saved: 0,
+    entries: [],
+    monthSaved: [0,0,0,0,0,0],
+    startDate: new Date('2025-07-01'),
+    endDate: new Date('2025-12-31')
+  };
+
+  let selectedTag = '💼 Клиенты';
+  let currentTipIndex = 0;
+
+  function load() {
+    const raw = localStorage.getItem('maldives_tracker');
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed };
+        if (typeof state.startDate === 'string') state.startDate = new Date(state.startDate);
+        if (typeof state.endDate === 'string') state.endDate = new Date(state.endDate);
+      } catch(e) {}
+    }
+    render();
+  }
+
+  function save() {
+    localStorage.setItem('maldives_tracker', JSON.stringify(state));
+  }
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ru-RU');
+  }
+
+  function getCurrentMonthIndex() {
+    const now = new Date();
+    const month = now.getMonth(); // 0-11
+    // July=6, Aug=7, Sep=8, Oct=9, Nov=10, Dec=11
+    const idx = month - 6;
+    return Math.max(0, Math.min(5, idx));
+  }
+
+  function getDaysLeft() {
+    const now = new Date();
+    const diff = state.endDate - now;
+    return Math.max(0, Math.ceil(diff / (1000*60*60*24)));
+  }
+
+  function render() {
+    const pct = Math.min(100, (state.saved / GOAL) * 100);
+    const remaining = Math.max(0, GOAL - state.saved);
+
+    document.getElementById('savedDisplay').textContent = fmt(state.saved) + ' ₽';
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = Math.floor(pct) + '%';
+    document.getElementById('progressRemaining').textContent = 'осталось ' + fmt(remaining) + ' ₽';
+    document.getElementById('statMonthly').textContent = fmt(MONTH_TARGET);
+    document.getElementById('statDaysLeft').textContent = getDaysLeft();
+    document.getElementById('statEntries').textContent = state.entries.length;
+
+    renderMonths();
+    renderHistory();
+    checkMilestone();
+  }
+
+  function renderMonths() {
+    const grid = document.getElementById('monthsGrid');
+    const curIdx = getCurrentMonthIndex();
+    grid.innerHTML = '';
+
+    MONTHS.forEach((name, i) => {
+      const saved = state.monthSaved[i] || 0;
+      const fillPct = Math.min(100, (saved / MONTH_TARGET) * 100);
+      const done = saved >= MONTH_TARGET;
+      const current = i === curIdx;
+
+      const card = document.createElement('div');
+      card.className = 'month-card' + (done ? ' done' : '') + (current ? ' current' : '');
+      card.innerHTML = `
+        <div class="month-name">${name}</div>
+        <div class="month-target">${fmt(MONTH_TARGET)} ₽</div>
+        <div class="month-saved">${done ? '✓ выполнено' : fmt(saved) + ' ₽ из ' + fmt(MONTH_TARGET)}</div>
+        <div class="month-bar"><div class="month-bar-fill" style="width:${fillPct}%"></div></div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderHistory() {
+    const list = document.getElementById('historyList');
+    if (state.entries.length === 0) {
+      list.innerHTML = '<div class="empty-state">Первое пополнение запустит волну Юпитера ✦</div>';
+      return;
+    }
+
+    const SOURCE_ICONS = {
+      '💼 Клиенты': '💼',
+      '🤝 Партнёрства': '🤝',
+      '✨ Запуск': '✨',
+      '🎁 Бонус': '🎁',
+      '🌊 Другое': '🌊'
+    };
+
+    list.innerHTML = '';
+    const reversed = [...state.entries].reverse().slice(0, 20);
+    reversed.forEach((entry, idx) => {
+      const realIdx = state.entries.length - 1 - idx;
+      const icon = SOURCE_ICONS[entry.source] || '🌊';
+      const date = new Date(entry.date);
+      const dateStr = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.innerHTML = `
+        <div class="history-left">
+          <div class="history-icon">${icon}</div>
+          <div>
+            <div class="history-source">${entry.source}</div>
+            <div class="history-date">${dateStr}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center">
+          <div class="history-amount">+${fmt(entry.amount)} ₽</div>
+          <button class="history-delete" onclick="deleteEntry(${realIdx})" title="удалить">✕</button>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  function checkMilestone() {
+    const banner = document.getElementById('milestoneBanner');
+    const pct = (state.saved / GOAL) * 100;
+
+    const milestones = [
+      { pct: 100, emoji: '🏝️', text: 'Мальдивы достигнуты! Пора паковать чемодан, Дарья!' },
+      { pct: 75, emoji: '🌅', text: '75% пути! Закат над океаном всё ближе' },
+      { pct: 50, emoji: '🐠', text: 'Половина пути! Рыбки уже ждут тебя' },
+      { pct: 25, emoji: '🌊', text: 'Четверть пути! Юпитер доволен — продолжай' },
+    ];
+
+    let activeMilestone = null;
+    for (const m of milestones) {
+      if (pct >= m.pct) { activeMilestone = m; break; }
+    }
+
+    if (activeMilestone && state.saved > 0) {
+      document.getElementById('milestoneEmoji').textContent = activeMilestone.emoji;
+      document.getElementById('milestoneText').textContent = activeMilestone.text;
+      banner.classList.add('show');
+    } else {
+      banner.classList.remove('show');
+    }
+  }
+
+  function addEntry() {
+    const input = document.getElementById('amountInput');
+    const amount = parseFloat(input.value);
+    if (!amount || amount <= 0) {
+      showToast('Введи сумму пополнения');
+      return;
+    }
+
+    const now = new Date();
+    const monthIdx = getCurrentMonthIndex();
+
+    const entry = {
+      amount,
+      source: selectedTag,
+      date: now.toISOString(),
+      monthIdx
+    };
+
+    state.entries.push(entry);
+    state.saved += amount;
+    if (!state.monthSaved[monthIdx]) state.monthSaved[monthIdx] = 0;
+    state.monthSaved[monthIdx] += amount;
+
+    input.value = '';
+
+    // Rotate astro tip
+    currentTipIndex = (currentTipIndex + 1) % ASTRO_TIPS.length;
+    document.getElementById('astroTip').innerHTML = ASTRO_TIPS[currentTipIndex];
+
+    save();
+    render();
+
+    const msgs = [
+      `+${fmt(amount)} ₽ — волна пошла 🌊`,
+      `+${fmt(amount)} ₽ — Юпитер доволен ✦`,
+      `+${fmt(amount)} ₽ — ближе к океану 🌴`,
+      `+${fmt(amount)} ₽ — система работает 💫`,
+    ];
+    showToast(msgs[Math.floor(Math.random() * msgs.length)]);
+  }
+
+  function deleteEntry(idx) {
+    const entry = state.entries[idx];
+    if (!entry) return;
+    state.saved -= entry.amount;
+    state.monthSaved[entry.monthIdx] -= entry.amount;
+    state.entries.splice(idx, 1);
+    save();
+    render();
+    showToast('Запись удалена');
+  }
+
+  function resetAll() {
+    if (!confirm('Обнулить трекер? Все данные будут удалены.')) return;
+    state.saved = 0;
+    state.entries = [];
+    state.monthSaved = [0,0,0,0,0,0];
+    save();
+    render();
+    showToast('Трекер обнулён. Начинаем заново 🌊');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // Source tags
+  document.getElementById('sourceTags').addEventListener('click', e => {
+    const tag = e.target.closest('.tag');
+    if (!tag) return;
+    document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+    tag.classList.add('active');
+    selectedTag = tag.dataset.tag;
+  });
+
+  // Enter key
+  document.getElementById('amountInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addEntry();
+  });
+
+  // Telegram WebApp support
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+  }
+
+  load();
+</script>
+</body>
+</html>
